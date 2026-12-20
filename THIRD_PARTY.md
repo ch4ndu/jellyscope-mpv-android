@@ -46,6 +46,9 @@ is LGPL-2.1-or-later; preserve its original header. The active FFmpeg recipe
 change enables the SPDIF muxer without modifying the pinned FFmpeg source.
 GPL/version-3 FFmpeg configuration remains enabled; this graph is not LGPL-only.
 
+Patch 0005 modifies mpv `video/out/gpu/video.c` under LGPL-2.1-or-later.
+Preserve its original header with the modified source.
+
 The archived FFmpeg patch modifies `libavcodec/mediacodecdec.c`, whose header
 credits Copyright (c) 2015-2016 Matthieu Bouron and licenses that file
 LGPL-2.1-or-later. It is not part of the active native output.

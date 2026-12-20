@@ -13,16 +13,18 @@ NDK 29.0.14206865 and the other dependency pins stay unchanged.
 
 ## Active changes
 
-- `patches/series`: ARM32 ImageReader capacity reduction from 3 to 2, numeric crop diagnostics, then the common audio patch.
+- `patches/series`: ARM32 ImageReader capacity reduction from 3 to 2, numeric crop diagnostics, then both common patches.
 - `patches/series-common`: AudioTrack preserves the encoded IEC61937 carrier
   rate, including E-AC-3's 192 kHz carrier. PCM still follows its native rate cap.
+  Patch 0005 also bounds classic GPU fast-path sampling to the MediaCodec
+  frame dimensions when the external texture has right or bottom padding.
+  This local change is absent from the published 0.42.0-jellyscope.1 bundle.
 - `vendor/provider/buildscripts/scripts/ffmpeg.sh`: enables only the SPDIF muxer
   after the provider's disabled-muxer option. `include/depinfo.sh` selects
   FFmpeg 8.1.4; the exact commit is in `records/source-revisions.txt`. Original
   provider MIT notices remain intact.
 
-The ImageReader/crop patches remain ARM32-only; diagnostics do not change crop
-calculations. `experiments/vp9-adaptive-max/` remains outside the active build.
+Only ARM32 changes the ImageReader capacity and logs crop dimensions. `experiments/vp9-adaptive-max/` remains outside the active build.
 All FFmpeg libraries are packaged from the same fresh per-ABI build. Other
 dependencies are rebuilt for linking and retain the provider bytes in the AAR.
 

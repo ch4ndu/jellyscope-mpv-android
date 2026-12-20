@@ -19,7 +19,7 @@ declare -A api26_clang=(
 )
 # Provider mpv.sh and ffmpeg.sh build into _build$ndk_suffix inside their checkouts.
 declare -A build_suffix=([armeabi-v7a]='' [arm64-v8a]=-arm64 [x86_64]=-x64)
-# ImageReader patches stay ARM32-only; every ABI receives the common audio fix.
+# ImageReader capacity and diagnostics stay ARM32-only. Audio and GPU fixes apply to all ABIs.
 declare -A patch_series=([armeabi-v7a]=series [arm64-v8a]=series-common [x86_64]=series-common)
 
 # Check every ABI before any work so a partial run never mixes old and new output.

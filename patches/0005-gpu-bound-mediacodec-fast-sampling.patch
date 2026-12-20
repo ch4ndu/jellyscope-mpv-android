@@ -1,0 +1,22 @@
+--- a/video/out/gpu/video.c
++++ b/video/out/gpu/video.c
+@@ -909,7 +909,18 @@
+         for (int i = 0; i < 4; i++)
+             img[n].components += !!p->ra_format.components[n][i];
+
+-        get_transform(t->w, t->h, p->image_params.rotate, t->flipped,
++        // The fast path skips pass_read_video(), so its source transform
++        // already uses the frame dimensions. Keep ImageReader padding out
++        // of the quad, but normalize against the full external texture.
++        if (p->dumb_mode && p->plane_count == 1 &&
++            p->real_image_params.imgfmt == IMGFMT_MEDIACODEC &&
++            t->tex->params.external_oes &&
++            t->w >= p->image_params.w && t->h >= p->image_params.h) {
++            img[n].w = p->image_params.w;
++            img[n].h = p->image_params.h;
++        }
++
++        get_transform(img[n].w, img[n].h, p->image_params.rotate, t->flipped,
+                       &img[n].transform);
+         if (p->image_params.rotate % 180 == 90)
+             MPSWAP(int, img[n].w, img[n].h);
