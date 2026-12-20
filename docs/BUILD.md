@@ -3,7 +3,7 @@
 ## Recorded inputs
 
 Provider v1.0.0: `fcf6745703dc1265bca88f12fee8fc355ddf251e`.
-mpv v0.41.0: `41f6a645068483470267271e1d09966ca3b9f413`.
+mpv v0.42.0: `b0841e8c4d156b8403dc1876c4cbd9011eb583f3`.
 The other Git revisions are in `records/source-revisions.txt`. libunibreak 6.1
 and Lua 5.2.4 are provider versioned release archives, listed in the vendored
 `include/depinfo.sh` and downloaded by `include/download-deps.sh`. Recursive
@@ -13,10 +13,10 @@ checksum allowlist is maintained here.
 Toolchain: Linux x86_64, Android NDK r29 (`29.0.14206865`), API 26, Meson 1.6.1.
 The provider enables GPL/version-3 FFmpeg code. The packaged AAR replaces
 `libmpv.so` and all seven FFmpeg shared libraries for the three shipped ABIs.
-FFmpeg is pinned to 8.1.3. Other dependencies are rebuilt for linking but their
+Use FFmpeg 8.1.4 and libplacebo 7.387.0. Keep libcurl disabled. Other dependencies are rebuilt for linking but their
 outputs are not substituted; the remaining provider entries stay unchanged.
 Retained `records/meson-build-options.json` and `armv7-crossfile.txt` describe the historical
-`.1` ARM32 verification build; their `/work/...` paths are historical container paths.
+`0.41.0-jellyscope.1` ARM32 verification build; their `/work/...` paths are historical container paths.
 
 ## Fresh native build
 
@@ -50,7 +50,7 @@ Before any work, the script refuses existing build or output directories for
 any shipped ABI. Retain or move previous directories before another fresh run;
 do not combine different runs. It builds no APK and launches no playback/tests.
 The historical ARM32 build is documented in
-[validation](VALIDATION.md#clean-native-build-verification). The prepared `.2`
+[validation](VALIDATION.md#clean-native-build-verification). The previous `0.41.0-jellyscope.2`
 completed the maintained fresh three-ABI build on 2026-10-08. System tools are not frozen; do not claim
 byte-reproducible output or runtime acceptance from compilation.
 
@@ -90,18 +90,18 @@ does not remove its named volume.
 ## Package the AAR
 
 Supply the original `dev.jdtech.mpv:libmpv:1.0.0` AAR, resolved from the declared
-provider dependency, and fresh three-ABI output. With `VERSION` prepared as `.3`:
+provider dependency, and fresh three-ABI output. For this local candidate:
 
 ```bash
 python3 scripts/package-aar.py \
   --base-aar /absolute/path/to/provider-libmpv-1.0.0.aar \
   --native-dir .local/native \
-  --bundle-version 0.41.0-jellyscope.3 \
-  --output dist/releases/v0.41.0-jellyscope.3/libmpv-native-0.41.0-jellyscope.3.aar
+  --bundle-version 0.42.0-jellyscope.1 \
+  --output dist/releases/v0.42.0-jellyscope.1/libmpv-native-0.42.0-jellyscope.1.aar
 ```
 
 The requested version must equal `VERSION` and must not appear in
-`records/bundle.json`'s `published_versions`. The list retains `.1` and `.2`; add `.3` only when preparing its successor. The output path
+`records/bundle.json`'s `published_versions`. Keep all published 0.41.0 versions in the list. The output path
 must be new. Published assets must never be overwritten.
 
 The packager checks all ABI outputs before creating the AAR: ELF identity,

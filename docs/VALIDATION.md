@@ -1,5 +1,17 @@
 # Validation scope
 
+## mpv 0.42.0 local qualification
+
+Treat all prior results as historical. Check the three ABI builds against the
+retained provider libraries and API 26, then compare the 24 rebuilt libraries
+after stripping in each of the mobile, TV and launcher APKs. Confirm that the
+linked decoder list still includes the 35 PCM decoders, ALAC, MLP and TrueHD.
+
+Before promotion, repeat Cube VP9 playback and Shield/TiVo encoded and PCM
+audio checks. Exercise direct files and multivariant HLS with track changes,
+pause, seek, resume and queue advancement. Check the selected audio and
+subtitles after each transition. Device qualification remains pending.
+
 ## Retained manual device evidence
 
 Fire TV Cube AFTR/raven, ARM32 native path, directly connected to a 1080p TV.

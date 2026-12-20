@@ -3,17 +3,19 @@
 ## Immutable public assets
 
 The public `jellyscope-mpv-android` repository distributes pinned AAR, complete
-source and notice assets through versioned GitHub Releases. Published `.1` and `.2`
-remain immutable. `VERSION` prepares `.3`; fresh build, asset binding and
-physical qualification must finish before the separately authorized publication.
+source and notice assets through versioned GitHub Releases. Published 0.41.0 assets
+remain immutable. For the 0.42.0-jellyscope.1 pre-release only, the owner
+deferred physical checks until after publication. Require a fresh build, asset
+binding, host verification, review and prominent disclosure before publishing.
+Physical qualification remains required for promotion and later versions.
 [RELEASE.md](../RELEASE.md) owns those checkpoints and assembly commands.
 Never resolve `latest`, a branch name or mutable native bytes.
 
 The versioned assets are:
 
-- `libmpv-native-0.41.0-jellyscope.3.aar`
-- `libmpv-native-0.41.0-jellyscope.3-sources.tar.gz`
-- `libmpv-native-0.41.0-jellyscope.3-notices.zip`
+- `libmpv-native-0.42.0-jellyscope.1.aar`
+- `libmpv-native-0.42.0-jellyscope.1-sources.tar.gz`
+- `libmpv-native-0.42.0-jellyscope.1-notices.zip`
 
 The prepared AAR replaces libmpv and all FFmpeg libraries on three ABIs, with ARM32-only
 ImageReader/crop changes. Keep this scope and physical limits in release notes.

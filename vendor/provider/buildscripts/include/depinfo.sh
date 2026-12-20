@@ -17,10 +17,10 @@ v_freetype=2-14-3
 v_libxml2=2.15.2
 v_fontconfig=2.17.1
 v_mbedtls=3.6.6
-v_libplacebo=7.360.1
+v_libplacebo=7.387.0
 v_dav1d=1.5.3
-v_ffmpeg=8.1.3
-v_mpv=0.41.0
+v_ffmpeg=8.1.4
+v_mpv=0.42.0
 
 
 ## Dependency tree

@@ -9,10 +9,10 @@ This inventory is not a claim that the complete graph is permissively licensed.
 
 | Component | Version | License | Corresponding source |
 | --- | --- | --- | --- |
-| mpv | 0.41.0 | GPL-2.0-or-later | https://github.com/mpv-player/mpv/tree/v0.41.0 |
-| FFmpeg | 8.1.3 | LGPL-2.1-or-later; GPL-3.0-or-later code enabled | https://github.com/FFmpeg/FFmpeg/tree/n8.1.3 |
+| mpv | 0.42.0 | GPL-2.0-or-later | https://github.com/mpv-player/mpv/tree/v0.42.0 |
+| FFmpeg | 8.1.4 | LGPL-2.1-or-later; GPL-3.0-or-later code enabled | https://github.com/FFmpeg/FFmpeg/tree/n8.1.4 |
 | dav1d | 1.5.3 | BSD-2-Clause | https://code.videolan.org/videolan/dav1d/-/tree/1.5.3 |
-| libplacebo | 7.360.1 | LGPL-2.1-or-later | https://github.com/haasn/libplacebo/tree/v7.360.1 |
+| libplacebo | 7.387.0 | LGPL-2.1-or-later | https://github.com/haasn/libplacebo/tree/v7.387.0 |
 | libass | 0.17.4 | ISC | https://github.com/libass/libass/tree/0.17.4 |
 | fontconfig | 2.17.1 | MIT | https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tree/2.17.1 |
 | freetype | 2-14-3 | FreeType License; GPL-2.0-or-later option | https://github.com/freetype/freetype/tree/VER-2-14-3 |
@@ -24,11 +24,18 @@ This inventory is not a claim that the complete graph is permissively licensed.
 | Lua | 5.2.4 | MIT | https://www.lua.org/versions.html#5.2 |
 | libmpv-android wrapper base | 1.0.0 | MIT | https://github.com/jarnedemeulemeester/libmpv-android/tree/v1.0.0 |
 
+## Retained provider x86 libraries
+
+The AAR also carries the provider’s original x86 binaries. JellyScope excludes
+them from its APKs. The source offer includes the provider recipe and separate
+mpv 0.41.0, FFmpeg 8.1 and libplacebo 7.360.1 sources with the matching
+libplacebo submodules and notices. The other dependency versions are shared.
+
 ## Patch ownership
 
-Patches 0001-0003 modify mpv `video/out/hwdec/hwdec_aimagereader.c`, whose header
+Active patches 0002 and 0003 modify mpv `video/out/hwdec/hwdec_aimagereader.c`, whose header
 credits Copyright (c) 2021 sfan5 and licenses that file LGPL-2.1-or-later.
-Patch 0001 backports upstream commit c8d3f6884dd4c4725bae18f72dcf48163b512ea8.
+Patch 0001 is historical. mpv 0.42.0 already sets the limit to three.
 Patch 0002 lowers the image limit further; patch 0003 adds bounded observations.
 Keep the original file header when applying or distributing these modifications.
 
