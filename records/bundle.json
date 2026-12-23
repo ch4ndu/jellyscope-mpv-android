@@ -11,7 +11,8 @@
   "published_versions": [
     "0.41.0-jellyscope.1",
     "0.41.0-jellyscope.2",
-    "0.41.0-jellyscope.3"
+    "0.41.0-jellyscope.3",
+    "0.42.0-jellyscope.1"
   ],
   "modified_entries": [
     "jni/arm64-v8a/libavcodec.so",
@@ -58,7 +59,7 @@
       "spdif_muxer_enabled": true
     }
   },
-  "physical_qualification": "Pending for 0.42.0-jellyscope.1. Earlier device results qualify only the exact bytes tested.",
+  "physical_qualification": "TiVo Stream 4K ARM32 classic GPU playback checked with these native libraries. Other device checks deferred for this pre-release. See docs/VALIDATION.md for limits.",
   "ndk": "29.0.14206865",
   "native_api": 26,
   "build_host": "linux-x86_64",
@@ -66,6 +67,6 @@
   "consumer_role": "native-build-input-only; consumer compiles its own JNI bridge",
   "other_native_entries": "Byte-identical to provider; all eight libmpv/FFmpeg libraries are replaced for each shipped ABI. All x86 entries remain provider bytes; consumers exclude x86. Validate imports against retained dependencies and API-26 stubs.",
   "ffmpeg_configuration": "Unmodified pinned FFmpeg 8.1.4 source with existing GPL/version3 provider options plus --enable-muxer=spdif after --disable-muxers. No encoder, device or filter is enabled. All seven FFmpeg shared libraries come from the same fresh per-ABI build.",
-  "build_provenance": "Local candidate 0.42.0-jellyscope.1 requires one fresh scripts/build-native.sh run for all three ABIs in new build/output directories. All libmpv and FFmpeg libraries come from that run. mpv uses -Dlibcurl=disabled. Upstream mpv sets max_images=3. Only armeabi-v7a applies 0002 and 0003. All three ABIs apply 0004. No prior candidate binaries are reused. Byte reproducibility and runtime acceptance are unverified.",
+  "build_provenance": "One fresh scripts/build-native.sh invocation produced all 24 libmpv and FFmpeg libraries in separate ABI trees. mpv uses -Dlibcurl=disabled. Upstream mpv sets max_images=3. Only armeabi-v7a applies 0002 and 0003. All three ABIs apply 0004, 0005 and 0006.",
   "corresponding_source": "per-ABI mpv-modified-source.tar.gz produced by the same fresh build and carried unchanged into the separate source offer, matching the per-ABI modified_source_sha256 in the packaged bundle.json; scripts/package-aar.py records there every hashed build output (libraries, modified mpv source and FFmpeg configuration/registration records) from that build. FFmpeg is the recorded unmodified commit plus the packaged controlling build scripts, with one unmodified FFmpeg source archive in the source offer rather than per ABI; per-ABI patch series, crossfile, Meson options and FFmpeg source revision accompany each ABI there"
 }

@@ -90,18 +90,18 @@ does not remove its named volume.
 ## Package the AAR
 
 Supply the original `dev.jdtech.mpv:libmpv:1.0.0` AAR, resolved from the declared
-provider dependency, and fresh three-ABI output. For this local candidate:
+provider dependency, and fresh three-ABI output. For the current version, run
 
 ```bash
 python3 scripts/package-aar.py \
   --base-aar /absolute/path/to/provider-libmpv-1.0.0.aar \
   --native-dir .local/native \
-  --bundle-version 0.42.0-jellyscope.1 \
-  --output dist/releases/v0.42.0-jellyscope.1/libmpv-native-0.42.0-jellyscope.1.aar
+  --bundle-version 0.42.0-jellyscope.2 \
+  --output dist/releases/v0.42.0-jellyscope.2/libmpv-native-0.42.0-jellyscope.2.aar
 ```
 
 The requested version must equal `VERSION` and must not appear in
-`records/bundle.json`'s `published_versions`. Keep all published 0.41.0 versions in the list. The output path
+`records/bundle.json`'s `published_versions`. Keep all previously published versions in the list. The output path
 must be new. Published assets must never be overwritten.
 
 The packager checks all ABI outputs before creating the AAR: ELF identity,

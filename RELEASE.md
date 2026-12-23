@@ -1,38 +1,36 @@
 # Prepare and publish the native bundle
 
-Prepared version: `0.42.0-jellyscope.1`
-Proposed tag: `v0.42.0-jellyscope.1`
-Proposed title: `mpv 0.42.0 - JellyScope native bundle 1`
+Prepared version: `0.42.0-jellyscope.2`
+Proposed tag: `v0.42.0-jellyscope.2`
+Proposed title: `mpv 0.42.0 - JellyScope native bundle 2`
 
-All 0.41.0 releases stay immutable. The local candidate updates mpv, libplacebo
-and FFmpeg. Build, source binding, device checks and publication are separate.
-These instructions authorize no Git or publication action.
+All previous releases stay immutable. This version changes classic GPU
+sampling and dropped-frame handling for MediaCodec. The upstream versions,
+decoder settings and provider inputs stay the same.
 
 ## Assets and source binding
 
-Prepare new ignored paths; never overwrite an existing asset:
+Use new ignored paths. Never overwrite an existing asset.
 
 ```text
-dist/releases/v0.42.0-jellyscope.1/
-  libmpv-native-0.42.0-jellyscope.1.aar
-  libmpv-native-0.42.0-jellyscope.1-sources.tar.gz
-  libmpv-native-0.42.0-jellyscope.1-notices.zip
+dist/releases/v0.42.0-jellyscope.2/
+  libmpv-native-0.42.0-jellyscope.2.aar
+  libmpv-native-0.42.0-jellyscope.2-sources.tar.gz
+  libmpv-native-0.42.0-jellyscope.2-notices.zip
   RELEASE-NOTES.md
 ```
 
 Build and package using [BUILD.md](docs/BUILD.md). The AAR replaces 24 entries;
 verify the 26 retained provider entries and imports against that retained graph.
-Describe common AudioTrack/SPDIF changes and ARM32-only ImageReader/crop patches
-in release notes, with actual build/device evidence and remaining limits.
+Record both GPU fixes, the unchanged AudioTrack/SPDIF behavior, ARM32-only
+ImageReader capacity and diagnostics, and the actual device coverage.
 
-Inspect the prior 0.41.0-jellyscope.3 source inventory and links before
-reusing unchanged component and toolchain materials. Replace the upstream mpv,
-FFmpeg and libplacebo archives, including libplacebo submodules, from the
-recorded commits. Update the source index, original notices and build records.
-Preserve a second set for the unchanged provider x86 libraries. Include mpv
-0.41.0, FFmpeg 8.1, libplacebo 7.360.1, its submodules and original notices.
-Map both sets in the source index and verify against the provider recipe.
-Exclude previous build outputs and stale qualification claims.
+Check the v0.42.0-jellyscope.1 source and notice inventories before reusing
+unchanged materials. Verify all component pins, submodules and toolchain
+records. Preserve the provider x86 archives and notices for mpv 0.41.0,
+FFmpeg 8.1 and libplacebo 7.360.1. Regenerate the source index, build records
+and notices for the modified mpv files. Exclude previous build outputs and
+stale qualification claims.
 
 After an explicitly authorized native source commit, replace staged `repository/`
 with that exact committed tree:
@@ -75,11 +73,12 @@ generated binaries from source/notice delivery.
 
 ## Action checkpoints
 
-1. Finish fresh native/static/package checks, integrated review and Shield/TiVo
-   qualification before publication. For the v0.42.0-jellyscope.1 pre-release
-   only, the owner waived physical checks until after publication. Lead the
-   release notes with that gap. Keep device checks mandatory for promotion
-   and subsequent versions. Verify public resolution after publication.
+1. Finish fresh native, static and package checks, integrated review and
+   Shield/TiVo qualification. For v0.42.0-jellyscope.2 only, the owner accepted
+   the existing TiVo run on byte-identical libraries and deferred remaining
+   device checks, including the post-publication smoke test. Lead the release
+   notes with that limit. Full physical checks remain mandatory for promotion
+   and subsequent versions.
 2. Present the exact reviewed diff/tree and proposed commit/tag for explicit
    local Git authorization. Commit source, refresh source/AAR/notice assets and
    app metadata against the real commit, then verify bindings. Create the tag
@@ -89,10 +88,10 @@ generated binaries from source/notice delivery.
 3. Present the actual commit/tag, three complete asset inventories, release
    notes and qualification for separate push/publication authorization. Push
    that commit/tag and create its immutable pre-release only when authorized.
-   Leave the stable/latest designation off; never replace published assets or tags.
+   Leave the stable/latest designation off. Never replace published assets or tags.
 4. Confirm anonymous AAR/source/notice access and ordinary app resolution of
-   `0.42.0-jellyscope.1` without local init overrides. Verify ordinary stripped APK/native
-   identity, the final app matrix, and bounded original-asset device smoke.
+   `0.42.0-jellyscope.2` without local init overrides. Verify ordinary stripped APK/native
+   identity, the final app matrix, and bounded original-asset device smoke unless explicitly deferred above.
    Publication alone does not prove ordinary clone/release behavior.
 
 The app adoption updates native pin/source/notice metadata together, preserving

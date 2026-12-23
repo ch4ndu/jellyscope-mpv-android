@@ -1,16 +1,22 @@
 # Validation scope
 
-## mpv 0.42.0 local qualification
+## mpv 0.42.0 bundle 2
 
-Treat all prior results as historical. Check the three ABI builds against the
-retained provider libraries and API 26, then compare the 24 rebuilt libraries
-after stripping in each of the mobile, TV and launcher APKs. Confirm that the
-linked decoder list still includes the 35 PCM decoders, ALAC, MLP and TrueHD.
+A minified Launcher using the same ARM32 libraries on a TiVo Stream 4K
+completed eight pause/resume cycles with VP9 and HEVC on classic GPU output.
+Five samples of the 3840 × 2026 image in a 3840 × 2048 texture showed no
+bottom strip. Late output drops remained. Exact seeking can still stall.
+Sound was lost on both players and returned after the TV and TiVo rebooted
+together. The cause remains unresolved.
 
-Before promotion, repeat Cube VP9 playback and Shield/TiVo encoded and PCM
-audio checks. Exercise direct files and multivariant HLS with track changes,
-pause, seek, resume and queue advancement. Check the selected audio and
-subtitles after each transition. Device qualification remains pending.
+Before promotion, check Cube VP9, Shield and TiVo PCM and encoded audio,
+multivariant HLS, track changes, forced redraws, seeks and queue advancement.
+Verify moving video, intact paused images, audible audio and selected subtitles.
+Keep ARM64 and x86_64 runtime qualification separate from ARM32 results.
+
+For each ABI check API 26 imports against retained provider libraries, confirm
+35 PCM decoders plus ALAC, MLP and TrueHD in the linked decoder table and
+compare the stripped libraries in the mobile, TV and Launcher APKs.
 
 ## Retained manual device evidence
 
@@ -28,7 +34,7 @@ MediaCodec output selection belongs to the app, not this repository's patch set.
 8K hardware support. JellyScope's recovery dialog is an app-side feature and is
 not in the native AAR. Minor resume drops were deferred by the owner.
 
-In published `.1`, only ARM32 libmpv is patched. Its ARM64/x86_64 payloads
+In published `0.41.0-jellyscope.1`, only ARM32 libmpv is patched. Its ARM64/x86_64 payloads
 are unchanged provider binaries. Generalizing the two-image adjustment or claiming another platform
 validated needs a separate native build and owner-controlled playback checks.
 

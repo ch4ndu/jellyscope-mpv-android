@@ -1,0 +1,49 @@
+--- a/video/out/vo.c
++++ b/video/out/vo.c
+@@ -918,8 +918,15 @@
+     mp_mutex_unlock(&in->lock);
+ }
+
++static bool single_mediacodec_frame(const struct vo_frame *frame)
++{
++    return frame && !frame->display_synced && frame->num_frames == 1 &&
++           frame->current && frame->current->imgfmt == IMGFMT_MEDIACODEC;
++}
++
+ static bool render_frame(struct vo *vo)
+ {
++    struct vo_frame *previous = NULL;
+     struct vo_internal *in = vo->in;
+     struct vo_frame *frame = NULL;
+     bool more_frames = false;
+@@ -929,7 +936,16 @@
+     mp_mutex_lock(&in->lock);
+
+     if (in->frame_queued) {
+-        talloc_free(in->current_frame);
++        // Keep the last drawn image until we know whether its replacement
++        // will be drawn. Holding an unrendered MediaCodec output for redraw
++        // can block the decoder from supplying the next frame.
++        if (vo->driver == &video_out_gpu && in->visible && in->hasframe_rendered &&
++            single_mediacodec_frame(in->current_frame) &&
++            single_mediacodec_frame(in->frame_queued)) {
++            previous = in->current_frame;
++        } else {
++            talloc_free(in->current_frame);
++        }
+         in->current_frame = in->frame_queued;
+         in->frame_queued = NULL;
+     } else if (in->paused || !in->current_frame || !in->hasframe ||
+@@ -984,6 +1000,12 @@
+
+     // Always render when paused (it's typically the last frame for a while).
+     in->dropped_frame &= !in->paused;
++
++    if (previous) {
++        if (in->dropped_frame)
++            MPSWAP(struct vo_frame *, previous, in->current_frame);
++        talloc_free(previous);
++    }
+
+     bool use_vsync = in->current_frame->display_synced && !in->paused;
+     if (use_vsync && !in->expecting_vsync) // first DS frame in a row

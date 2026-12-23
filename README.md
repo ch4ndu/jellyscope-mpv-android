@@ -2,23 +2,26 @@
 
 This repository maintains a native build-input AAR based on
 `dev.jdtech.mpv:libmpv:1.0.0` and mpv 0.42.0. JellyScope compiles its own JNI
-bridge. All published 0.41.0 assets remain immutable. The local
-0.42.0-jellyscope.1 candidate uses FFmpeg 8.1.4 and libplacebo 7.387.0.
+bridge. The 0.42.0-jellyscope.2 pre-release keeps FFmpeg 8.1.4 and
+libplacebo 7.387.0. All previously published assets remain immutable.
 The build disables libcurl to preserve the existing network backend.
 
-The candidate replaces libmpv and all seven FFmpeg shared libraries for
+The bundle replaces libmpv and all seven FFmpeg shared libraries for
 armeabi-v7a, arm64-v8a and x86_64: 24 provider entries. The other 26 provider
 ZIP entries remain unchanged, including x86 that JellyScope excludes. API 26,
 NDK 29.0.14206865 and the other dependency pins stay unchanged.
 
 ## Active changes
 
-- `patches/series`: ARM32 ImageReader capacity reduction from 3 to 2, numeric crop diagnostics, then both common patches.
+- `patches/series`: ARM32 ImageReader capacity reduction from 3 to 2, numeric crop diagnostics, then the common patches.
 - `patches/series-common`: AudioTrack preserves the encoded IEC61937 carrier
   rate, including E-AC-3's 192 kHz carrier. PCM still follows its native rate cap.
   Patch 0005 also bounds classic GPU fast-path sampling to the MediaCodec
   frame dimensions when the external texture has right or bottom padding.
-  This local change is absent from the published 0.42.0-jellyscope.1 bundle.
+  Patch 0006 releases late, skipped MediaCodec outputs and keeps the last
+  drawn frame available for redraw on that renderer. It leaves display-synced
+  playback and Direct MediaCodec unchanged. Both GPU fixes are absent from
+  the published 0.42.0-jellyscope.1 bundle.
 - `vendor/provider/buildscripts/scripts/ffmpeg.sh`: enables only the SPDIF muxer
   after the provider's disabled-muxer option. `include/depinfo.sh` selects
   FFmpeg 8.1.4; the exact commit is in `records/source-revisions.txt`. Original
@@ -37,9 +40,8 @@ owns the source/notice assembly and publication checkpoints.
 
 `records/meson-build-options.json` and `records/armv7-crossfile.txt` retain
 historical `0.41.0-jellyscope.1` ARM32 verification evidence. Fresh per-ABI records belong in the
-new source asset. [VALIDATION.md](docs/VALIDATION.md) separates historical Cube
-acceptance, build checks, and pending qualification of new bytes; no general
-surround or all-device claim follows from compilation.
+matching source asset. [VALIDATION.md](docs/VALIDATION.md) distinguishes
+the TiVo GPU checks, historical Cube results and remaining device coverage.
 
 `dist/` and `.local/` contain ignored build/source/notice assets and evidence.
 They are absent from the committed tree and automatic GitHub source archives.

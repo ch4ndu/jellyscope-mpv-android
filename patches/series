@@ -2,3 +2,4 @@
 0003-imagereader-crop-diagnostics.patch
 0004-audiotrack-preserve-encoded-carrier-rate.patch
 0005-gpu-bound-mediacodec-fast-sampling.patch
+0006-gpu-retain-rendered-mediacodec-frame.patch

@@ -2,23 +2,23 @@
 
 ## Immutable public assets
 
-The public `jellyscope-mpv-android` repository distributes pinned AAR, complete
-source and notice assets through versioned GitHub Releases. Published 0.41.0 assets
-remain immutable. For the 0.42.0-jellyscope.1 pre-release only, the owner
-deferred physical checks until after publication. Require a fresh build, asset
-binding, host verification, review and prominent disclosure before publishing.
-Physical qualification remains required for promotion and later versions.
+The public `jellyscope-mpv-android` repository distributes pinned AAR, complete source and notice assets through
+versioned GitHub Releases. Never modify published assets. Version 0.42.0-jellyscope.2
+has TiVo ARM32 GPU evidence for the exact packaged libraries. The owner deferred
+the remaining physical checks for this pre-release only. Full device qualification
+remains required for promotion and subsequent versions.
 [RELEASE.md](../RELEASE.md) owns those checkpoints and assembly commands.
 Never resolve `latest`, a branch name or mutable native bytes.
 
 The versioned assets are:
 
-- `libmpv-native-0.42.0-jellyscope.1.aar`
-- `libmpv-native-0.42.0-jellyscope.1-sources.tar.gz`
-- `libmpv-native-0.42.0-jellyscope.1-notices.zip`
+- `libmpv-native-0.42.0-jellyscope.2.aar`
+- `libmpv-native-0.42.0-jellyscope.2-sources.tar.gz`
+- `libmpv-native-0.42.0-jellyscope.2-notices.zip`
 
 The prepared AAR replaces libmpv and all FFmpeg libraries on three ABIs, with ARM32-only
-ImageReader/crop changes. Keep this scope and physical limits in release notes.
+ImageReader capacity and crop diagnostics. The two classic GPU patches apply
+to all three shipped ABIs. Keep the scope and device limits in release notes.
 Never publish under the upstream provider's coordinate or overwrite old assets.
 
 ## Artifact-only Gradle wiring
@@ -42,7 +42,7 @@ ivy {
 The native build-input configuration stays nontransitive:
 
 ```kotlin
-add(pinnedMpvAar.name, "io.github.OWNER:libmpv-native:0.41.0-jellyscope.3@aar")
+add(pinnedMpvAar.name, "io.github.OWNER:libmpv-native:0.42.0-jellyscope.2@aar")
 ```
 
 Keep native extraction, x86 exclusion and upstream `libplayer.so` exclusion.
